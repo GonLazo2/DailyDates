@@ -1,0 +1,167 @@
+/* --- FONDO DE LA PÁGINA --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100%;
+    background-color: #f0f2f5; 
+}
+
+/* --- CONTENEDOR PARA CENTRAR LA VENTANA --- */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- LA VENTANA DIVIDIDA (EL MODAL) --- */
+.auth-window {
+    display: flex;
+    width: 100%;
+    max-width: 900px; 
+    min-height: 550px;
+    background-color: white;
+    border-radius: 20px;
+    overflow: hidden; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* --- PANEL IZQUIERDO --- */
+.auth-left {
+    flex: 1;
+    background: linear-gradient(135px, #4A90E2 0%, #357ABD 100%);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-align: center;
+}
+
+.corp-logo {
+    font-size: 38px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.corp-logo-image {
+    width: min(100%, 320px);
+    height: auto;
+    object-fit: contain;
+}
+
+/* --- PANEL DERECHO (FORM) --- */
+.auth-right {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 50px;
+}
+
+h2 {
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* --- FORMULARIOS --- */
+.form-group {
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.form-row {
+    display: flex;
+    gap: 10px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    border-color: #4A90E2;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+/* --- BOTÓN --- */
+.btn-auth {
+    width: 100%;
+    padding: 12px;
+    background-color: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+.btn-auth:hover {
+    background-color: #357ABD;
+}
+
+/* --- ERRORES Y FOOTER --- */
+.error-message {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.footer-card {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.footer-card a {
+    color: #4A90E2;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .auth-window {
+        flex-direction: column;
+        max-width: 400px;
+    }
+    .auth-left {
+        padding: 30px;
+        min-height: 150px;
+    }
+    .corp-logo-image {
+        width: min(100%, 220px);
+    }
+}

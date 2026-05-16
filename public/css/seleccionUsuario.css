@@ -1,0 +1,142 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    height: 100%;
+}
+
+.selection-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.selection-window {
+    background-color: white;
+    width: 100%;
+    max-width: 850px;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.image-header {
+    width: 100%;
+    height: 120px; 
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header-img {
+    max-height: 100%;
+    max-width: 300px;
+    object-fit: contain;
+}
+
+h2 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 40px;
+}
+
+/* --- CONTENEDOR DE TARJETAS --- */
+.cards-wrapper {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}
+
+/* --- LA TARJETA INDIVIDUAL --- */
+.role-card {
+    flex: 1;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border: 2px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.role-card:hover {
+    border-color: #4A90E2;
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(74, 144, 226, 0.15);
+}
+
+.icon-box {
+    width: 110px;
+    height: 110px;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.role-card:hover .icon-box {
+    transform: scale(1.04);
+    box-shadow: 0 10px 20px rgba(74, 144, 226, 0.2);
+}
+
+.role-icon-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.role-card h3 {
+    margin: 10px 0;
+    font-size: 20px;
+    color: #333;
+}
+
+.role-card p {
+    font-size: 14px;
+    color: #64748b;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.btn-select {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: #f1f5f9;
+    color: #4A90E2;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.3s;
+}
+
+.role-card:hover .btn-select {
+    background-color: #4A90E2;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .cards-wrapper {
+        flex-direction: column;
+    }
+    .selection-window {
+        padding: 20px;
+    }
+}
