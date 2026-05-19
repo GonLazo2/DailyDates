@@ -135,11 +135,35 @@
                 <section class="single-section" id="sobre-app">
                     <article>
                         <span class="section-pill">Sobre la app</span>
-                        <h2>Información pendiente de definir</h2>
+                        <h2>Reservas sencillas en un clic</h2>
                         <p>
-                            Este espacio ya está preparado para explicar de forma más concreta qué ofrece DailyDates.
-                            Para completarlo necesito que me indiques el texto definitivo de presentación.
+                            DailyDates centraliza la oferta de servicios de tu comunidad en un único lugar.
+                            Una solucion agil e intuitiva para optimizar tu dia a dia.
                         </p>
+
+                        <div class="benefits-grid">
+                            <article class="benefit-card">
+                                <span class="benefit-icon">
+                                    <img src="{{ asset('emoticonos/ahorro de tiempo.png') }}" alt="Ahorro de tiempo">
+                                </span>
+                                <h3>Ahorro de tiempo</h3>
+                                <p>Olvidate de llamar por telefono. Reserva en menos de un minuto.</p>
+                            </article>
+                            <article class="benefit-card">
+                                <span class="benefit-icon">
+                                    <img src="{{ asset('emoticonos/recordatorios.png') }}" alt="Recordatorios">
+                                </span>
+                                <h3>Recordatorios</h3>
+                                <p>Recibe avisos para que nunca olvides una cita pendiente.</p>
+                            </article>
+                            <article class="benefit-card">
+                                <span class="benefit-icon">
+                                    <img src="{{ asset('emoticonos/negocios locales.png') }}" alt="Negocios locales">
+                                </span>
+                                <h3>Negocios locales</h3>
+                                <p>Apoya al comercio de tu barrio descubriendo nuevos lugares.</p>
+                            </article>
+                        </div>
                     </article>
                 </section>
 
@@ -148,11 +172,25 @@
                 <section class="single-section" id="ayuda">
                     <article>
                         <span class="section-pill">Ayuda</span>
-                        <h2>Centro de ayuda inicial</h2>
-                        <p>
-                            Podemos colocar aquí preguntas frecuentes, pasos para reservar y cualquier guía de uso que
-                            quieras mostrar a clientes y visitantes.
-                        </p>
+                        <h2>Preguntas frecuentes</h2>
+                        <div class="faq-accordion">
+                            <details class="faq-item">
+                                <summary>¿Puedo cancelar una cita si me surge algo?</summary>
+                                <p>Si, desde tu panel de usuario hasta 24 horas antes.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>¿Tiene algun coste usar la plataforma?</summary>
+                                <p>No, para clientes es 100% gratuita.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>¿Como reservo una cita?</summary>
+                                <p>Elige categoria, selecciona negocio y escoge una franja disponible.</p>
+                            </details>
+                            <details class="faq-item">
+                                <summary>¿Que hago si detecto un error?</summary>
+                                <p>En Contáctanos puedes enviarnos incidencia y te ayudamos rapido.</p>
+                            </details>
+                        </div>
                     </article>
                 </section>
             @else
@@ -283,22 +321,105 @@
             <div class="section-divider"></div>
 
             <section class="single-section contact-panel" id="contacto">
+                @php
+                    $esClienteAutenticado = $usuarioAutenticado && auth()->user()->role === 'cliente';
+                    $mostrarFormularioCliente = $esClienteAutenticado || old('tipo_contacto') === 'cliente';
+                @endphp
                 <span class="section-pill">Contáctanos</span>
-                <h2>Datos de contacto pendientes</h2>
+                <h2>Escríbenos según tu perfil</h2>
                 <p>
-                    La sección ya está integrada en el menú superior y en el footer. Para completarla necesito que me
-                    pases el correo, teléfono, dirección o redes que quieras mostrar.
+                    {{ $mostrarFormularioCliente
+                        ? 'Atendemos incidencias, dudas, ayuda y asistencia para clientes.'
+                        : 'Si tienes un negocio, te ayudamos a entrar en DailyDates.' }}
                 </p>
+
+                <div class="contact-forms-grid contact-forms-grid-single">
+                    @if(!$mostrarFormularioCliente)
+                        <article class="contact-card contact-card-compact">
+                        <h3>Empresarios</h3>
+                        <p>Cuéntanos tu negocio y te contactamos para darte de alta en DailyDates.</p>
+                        <form method="POST" action="{{ route('contacto.store', request()->query()) }}" class="contact-mini-form">
+                            @csrf
+                            <input type="hidden" name="tipo_contacto" value="empresario">
+
+                            <div class="form-group">
+                                <label for="contacto_emp_nombre">Nombre</label>
+                                <input type="text" id="contacto_emp_nombre" name="nombre" value="{{ old('tipo_contacto') === 'empresario' ? old('nombre') : '' }}" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contacto_emp_email">Email</label>
+                                    <input type="email" id="contacto_emp_email" name="email" value="{{ old('tipo_contacto') === 'empresario' ? old('email') : '' }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contacto_emp_telefono">Teléfono</label>
+                                    <input type="text" id="contacto_emp_telefono" name="telefono" value="{{ old('tipo_contacto') === 'empresario' ? old('telefono') : '' }}">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contacto_emp_negocio">Nombre del negocio</label>
+                                    <input type="text" id="contacto_emp_negocio" name="nombre_negocio" value="{{ old('tipo_contacto') === 'empresario' ? old('nombre_negocio') : '' }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contacto_emp_ciudad">Ciudad</label>
+                                    <input type="text" id="contacto_emp_ciudad" name="ciudad" value="{{ old('tipo_contacto') === 'empresario' ? old('ciudad') : '' }}">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contacto_emp_mensaje">Mensaje</label>
+                                <textarea id="contacto_emp_mensaje" name="mensaje" rows="3" required>{{ old('tipo_contacto') === 'empresario' ? old('mensaje') : '' }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn-auth">Enviar solicitud</button>
+                        </form>
+                        </article>
+                    @else
+                        <article class="contact-card contact-card-compact">
+                        <h3>Clientes</h3>
+                        <p>Usa este formulario para errores, ayuda, asistencia o cualquier consulta.</p>
+                        <form method="POST" action="{{ route('contacto.store', request()->query()) }}" class="contact-mini-form">
+                            @csrf
+                            <input type="hidden" name="tipo_contacto" value="cliente">
+
+                            <div class="form-group">
+                                <label for="contacto_cli_nombre">Nombre</label>
+                                <input type="text" id="contacto_cli_nombre" name="nombre" value="{{ old('tipo_contacto') === 'cliente' ? old('nombre') : '' }}" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contacto_cli_email">Email</label>
+                                    <input type="email" id="contacto_cli_email" name="email" value="{{ old('tipo_contacto') === 'cliente' ? old('email') : '' }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contacto_cli_motivo">Motivo</label>
+                                    <select id="contacto_cli_motivo" name="motivo" required>
+                                        <option value="">Selecciona</option>
+                                        <option value="error" {{ old('tipo_contacto') === 'cliente' && old('motivo') === 'error' ? 'selected' : '' }}>Error en la app</option>
+                                        <option value="ayuda" {{ old('tipo_contacto') === 'cliente' && old('motivo') === 'ayuda' ? 'selected' : '' }}>Pedir ayuda</option>
+                                        <option value="asistencia" {{ old('tipo_contacto') === 'cliente' && old('motivo') === 'asistencia' ? 'selected' : '' }}>Asistencia</option>
+                                        <option value="otro" {{ old('tipo_contacto') === 'cliente' && old('motivo') === 'otro' ? 'selected' : '' }}>Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contacto_cli_mensaje">Mensaje</label>
+                                <textarea id="contacto_cli_mensaje" name="mensaje" rows="4" required>{{ old('tipo_contacto') === 'cliente' ? old('mensaje') : '' }}</textarea>
+                            </div>
+
+                            <button type="submit" class="btn-auth">Enviar consulta</button>
+                        </form>
+                        </article>
+                    @endif
+                </div>
             </section>
             </section>
 
-            <footer class="main-footer">
-                <div>
-                    <strong>DailyDates</strong>
-                    <p>Reserva y explora negocios por categorías.</p>
-                </div>
-                <a href="{{ route('home') }}#contacto">Contáctanos</a>
-            </footer>
         </main>
     </div>
 </div>

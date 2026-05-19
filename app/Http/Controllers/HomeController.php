@@ -11,6 +11,41 @@ use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
+    public function contacto(Request $request)
+    {
+        $tipo = $request->input('tipo_contacto');
+
+        if (!in_array($tipo, ['empresario', 'cliente'], true)) {
+            return back()->withErrors(['Tipo de contacto no válido.'])->withInput();
+        }
+
+        if ($tipo === 'empresario') {
+            $request->validate([
+                'tipo_contacto' => ['required', 'in:empresario'],
+                'nombre' => ['required', 'string', 'max:120'],
+                'email' => ['required', 'email', 'max:190'],
+                'telefono' => ['nullable', 'string', 'max:30'],
+                'nombre_negocio' => ['required', 'string', 'max:120'],
+                'ciudad' => ['nullable', 'string', 'max:90'],
+                'mensaje' => ['required', 'string', 'max:1200'],
+            ]);
+
+            return redirect()->route('home', ['categoria' => $request->query('categoria')])
+                ->with('success', 'Gracias. Hemos recibido tu solicitud para entrar en DailyDates.');
+        }
+
+        $request->validate([
+            'tipo_contacto' => ['required', 'in:cliente'],
+            'nombre' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email', 'max:190'],
+            'motivo' => ['required', 'in:error,ayuda,asistencia,otro'],
+            'mensaje' => ['required', 'string', 'max:1200'],
+        ]);
+
+        return redirect()->route('home', ['categoria' => $request->query('categoria')])
+            ->with('success', 'Gracias. Hemos recibido tu consulta y te responderemos lo antes posible.');
+    }
+
     public function dashboard(Request $request)
     {
         $user = Auth::user();

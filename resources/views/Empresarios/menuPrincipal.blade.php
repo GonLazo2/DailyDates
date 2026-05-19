@@ -46,31 +46,32 @@
     </header>
 
     <main class="content-shell simple-page-shell">
-        @if(session('success'))
-            <section class="panel">
-                <div class="alert alert-success">{{ session('success') }}</div>
-            </section>
-        @endif
+        <section class="main-panel">
+            @if(session('success'))
+                <section class="panel">
+                    <div class="alert alert-success">{{ session('success') }}</div>
+                </section>
+            @endif
 
-        @if($errors->any())
-            <section class="panel">
-                <div class="alert alert-error">{{ $errors->first() }}</div>
-            </section>
-        @endif
+            @if($errors->any())
+                <section class="panel">
+                    <div class="alert alert-error">{{ $errors->first() }}</div>
+                </section>
+            @endif
 
-        <section class="panel" id="mis-negocios">
+            <section class="panel" id="mis-negocios">
             <div class="search-container">
-                <h2 class="section-title">Mis negocios</h2>
+                <span class="section-pill">Mis negocios</span>
                 <p class="section-subtitle">
                     Gestiona tus establecimientos y mantén actualizado su horario y categoría.
                 </p>
             </div>
 
             <div class="categories-container">
-                <div class="cat-card centered-last" onclick="openModal()">
-                    <i class="fas fa-plus-circle" style="margin-right: 15px;"></i>
+                <button type="button" class="business-create-btn centered-last" onclick="openModal()">
+                    <i class="fas fa-plus-circle"></i>
                     <span>Registrar nueva empresa</span>
-                </div>
+                </button>
             </div>
 
             <div class="my-businesses-section" style="margin-top: 30px; width: 100%;">
@@ -199,6 +200,28 @@
                     </div>
                 @endif
             </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <section class="panel" id="ayuda">
+                <span class="section-pill">Ayuda</span>
+                <h2 class="section-title">Preguntas frecuentes</h2>
+                <div class="faq-accordion">
+                    <details class="faq-item">
+                        <summary>¿Como cancelo una cita de un cliente?</summary>
+                        <p>Desde Calendario, abre la cita y pulsa cancelar indicando el motivo.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Puedo pausar temporalmente mi negocio?</summary>
+                        <p>Si, en Mas opciones puedes desactivar el negocio y volver a activarlo cuando quieras.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>¿Como configuro vacaciones?</summary>
+                        <p>En Mas opciones, entra en Vacaciones y selecciona fechas de inicio y fin.</p>
+                    </details>
+                </div>
+            </section>
         </section>
     </main>
 </div>

@@ -21,9 +21,55 @@
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <style>
+            .app-shell {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .app-main {
+                flex: 1;
+            }
+
+            .global-footer {
+                background: #c8ccff;
+                color: #334155;
+                padding: 16px 20px;
+                font-size: 0.92rem;
+                border-top: 1px solid rgba(99, 102, 241, 0.2);
+            }
+
+            .global-footer-content {
+                max-width: 1100px;
+                margin: 0 auto;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px 24px;
+                flex-wrap: wrap;
+            }
+
+            .global-footer-links {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .global-footer a {
+                color: #334155;
+                text-decoration: none;
+                font-weight: 600;
+            }
+
+            .global-footer a:hover {
+                text-decoration: underline;
+            }
+        </style>
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+        <div class="app-shell bg-gray-100">
             <!-- @include('layouts.navigation') -->
 
             <!-- Page Heading -->
@@ -36,9 +82,21 @@
             @endisset
 
             <!-- Page Content -->
-            <main>
+            <main class="app-main">
                 @yield('content')
             </main>
+
+            <footer class="global-footer">
+                <div class="global-footer-content">
+                    <span>© {{ date('Y') }} DailyDates. Todos los derechos reservados.</span>
+                    <div class="global-footer-links">
+                        <a href="#">Uso de cookies</a>
+                        <a href="#">Política de privacidad</a>
+                        <a href="#">Términos y condiciones</a>
+                        <a href="{{ route('home') }}#contacto">Soporte</a>
+                    </div>
+                </div>
+            </footer>
         </div>
     </body>
 </html>

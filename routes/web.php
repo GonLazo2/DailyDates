@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/contacto', [HomeController::class, 'contacto'])->name('contacto.store');
 
 // 2. RUTAS PARA INVITADOS
 // accesibles si no se ha iniciado sesión.
